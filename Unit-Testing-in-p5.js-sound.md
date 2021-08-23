@@ -139,5 +139,35 @@ If you are adding a new file for testing, another point to keep in mind is that 
     * As you can see the sentence 'it can be started and stopped' makes sense 
  * If you are testing a Class, you can add another level of suite which tests all the methods of that class, which can be found in almost all the files
 
+To demonstrate, let's take the file `src/effect.js`. To add tests to this file, we first check the `test/tests` folder if there is a file for `effect.js`. If not, we create a file called `p5.Effect.js` in this folder. We should also remember to add this file in the `spec` array in `test/tests.js`.  
+  
+Now, lets add tests to a function called `drywet` in this file. To do that, we need to understand the functionality of that function.  
+**Expected Behaviour:** It takes one argument, the desired dry/wet value. If the value is passed, it sets the dry/wet value and returns the value set. If value is not passed, it simply returns the existing dry/wet value. The initial value of dry/wet is 1.
+  
+So, the possible test cases can be:  
+1. Initially when no argument is passed, it should return 1
+2. If a value is passed, it should set the value to that value.
+3. If dry/wet value is set and no argument is passed, it should return that value.
+4. If you can think of more, go ahead and add tests for them!
+  
+We can create a test suite in `p5.Effect.js` to test this method. So, after adding these tests, the test file may look like this:  
+```
+ describe('p5.Effect', function () {
+   describe('drywet', function () {
+     it('should have an initial value of 1', function () {
+       // write test here
+     });
+     it('can set the drywet value', function () {
+       // write test here
+     });
+     it('can return the drywet value', function () {
+       // write test here
+     });
+   })
+ )}
+```
+
+
+Now, to test these functions
 
 
