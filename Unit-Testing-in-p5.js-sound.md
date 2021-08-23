@@ -1,3 +1,17 @@
+# Table of Contents
+  * [Intro](#intro)
+  * [Running the tests](#running-the-tests)
+     * [Running only one test/suite](#running-only-one-testsuite)
+     * [skipping a test](#skipping-a-test)
+  * [Infrastructure](#infrastructure)
+     * [Frameworks](#frameworks)
+     * [Environments](#environments)
+        * [1.In browser](#1-in-browser)
+        * [2.Headless testing using puppeteer](#2-headless-testing-using-puppeteer)
+        * [3.Headless testing using karma](#3-headless-testing-using-karma)
+  * [Adding new tests](#adding-new-tests)
+
+
 # Intro
 
 Unit tests are vital to a codebase as they ensure that individual components work as intended. They not only make the code more consistent but also ensures that any addition of new code won’t break the existing one.
@@ -5,12 +19,18 @@ Unit tests are vital to a codebase as they ensure that individual components wor
 You can refer to [this](https://codeburst.io/javascript-unit-testing-using-mocha-and-chai-1d97d9f18e71) article for a good intro to unit testing.
 
 # Running the tests
-In the repo root, use the following command in your terminal
+To run the tests, you need to clone the library into your local computer. You can follow [these](https://github.com/processing/p5.js-sound/wiki/Contribute#installation) instructions to setup.
+
+Once the setup is done, open the terminal and go to the root directory 
+   ```
+   cd p5.js-sound
+   ```
+Once you are in the repo's root, use the following command to run the tests in your terminal
    ```
    grunt test
    ```
 
-You can learn about the different types of testing environments here.
+You can learn about the different types of testing environments [here](#environments).
 
  ## Running only one test/suite
 
@@ -31,12 +51,18 @@ You can learn about the different types of testing environments here.
  You can read more about this [here](https://mochajs.org/#exclusive-tests)
 
 
- ## skipping a test
- This feature is the inverse of .only(). By appending .skip(), you may tell Mocha to ignore test case(s)
+ ## skipping a test/suite
+ This feature is the inverse of `.only()`.  
+
+ Some times, when you are unsure of a test case or a suite, you can skip that test/suite by using `skip`.By appending `.skip()`, you may tell Mocha to ignore test case(s)
  You can read more about this [here](https://mochajs.org/#inclusive-tests)
 
 
 # Infrastructure
+  
+  You can see the file structure of the testing folder below :
+  
+
 * Everything related to the testing is located in the `/test` folder.
 * All the tests are located in the `/test/tests` folder. 
 
@@ -58,7 +84,7 @@ You can learn about the different types of testing environments here.
 ## Environments
   We can run the tests in 3 environments.
 
- ### 1.In browser 
+ ### 1. In browser 
 It is useful to run tests in the browser, especially when trying to debug test failures on different browsers.
  To run the tests in the browser:
 
@@ -70,7 +96,7 @@ The code for the testing in browser can be found in `test/index.html`
 
 You can learn more about running mocha in browser [here](https://mochajs.org/#running-mocha-in-the-browser)
 
-### 2.Headless testing using puppeteer
+### 2. Headless testing using puppeteer
 You can run tests in the terminal using headless chrome so that you do not have to open a browser.
 You can also see the status of the tests being run in the terminal.
 
@@ -81,7 +107,7 @@ grunt test
 The code for testing in headless chrome can be found in `test/tasks/mocha-chrome.js` which is loaded as a grunt test and `test/headless-test.html`
 
 
-### 3.Headless testing using karma
+### 3. Headless testing using karma
 
 You can also run tests in the terminal using karma-js. The difference between this environment and the headless chrome is that the test files are bundled using webpack while using karma. So, the tests are more consistent while run using karma. Hence, we can use this method to automate in github continuous integration in future.
 
@@ -94,22 +120,23 @@ npm run karma
 The code for testing in headless chrome can be found in root folder, `karma.conf.js`.
 
 
-## Adding new tests
- If want to write new unit tests to the library, check if there already exists a test file for the file you want to test.   
- For example, if you want to write tests for a function in `src/fft.js`, check if there is file in `test/tests` folder called `p5.FFT.js` if not, you can add the file and be the first to test that file.
+# Adding new tests
+ If you want to write new unit tests to the library, check if there already exists a test file for the file you want to test.   
+ For example, if you want to write tests for a function in `src/fft.js`, check if there is a file in the `test/tests` folder called `p5.FFT.js`. If not, you can add the file and be the first to test that file.
 
 If you have added a new file for testing, you also have to add that file in the `spec` array in `test/tests.js` file for it to run with all other tests.
 
 
-If you are adding a new file for testing, another point to keep in mind that you have to follow the existing conventions of writing tests to maintain consistency across the library.
+If you are adding a new file for testing, another point to keep in mind is that you have to follow the existing conventions of writing tests to maintain consistency across the library, which are:
+
  * You have to include the file name in the `describe` function.
  * You have to include the expected behaviour of the test behaviour in `it` function.
-   * You have write the behaviour so that the sentence make sense when read together with 'it'.
+   * You have to write the behaviour so that the sentence makes sense when reading it together with 'it'.
    * For example, if you are testing if a function can start and stop an audio node, the `it` function should be
     ```
      it('can be started and stopped', function () {
     ```
-    *As you can see the sentence 'it can be started and stopped' makes sense 
+    * As you can see the sentence 'it can be started and stopped' makes sense 
  * If you are testing a Class, you can add another level of suite which tests all the methods of that class, which can be found in almost all the files
 
 
