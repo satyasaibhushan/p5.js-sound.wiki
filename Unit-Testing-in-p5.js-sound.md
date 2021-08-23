@@ -2,7 +2,7 @@
   * [Intro](#intro)
   * [Running the tests](#running-the-tests)
      * [Running only one test/suite](#running-only-one-testsuite)
-     * [skipping a test](#skipping-a-test)
+     * [skipping a test/suite](#skipping-a-testsuite)
   * [Infrastructure](#infrastructure)
      * [Frameworks](#frameworks)
      * [Environments](#environments)
