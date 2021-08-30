@@ -117,7 +117,8 @@ The code for the testing in browser can be found in `test/index.html`
 You can learn more about running mocha in browser [here](https://mochajs.org/#running-mocha-in-the-browser)
 
 ### 2. Headless testing using puppeteer  
- <img src="https://github.com/processing/p5.js-sound/raw/main/docs/wiki-assets/mocha-chrome-tests.png" alt="a screenshot of terminal showing the tests run in headless-puppeteer environment" width="700"/>
+ <img src="https://github.com/processing/p5.js-sound/raw/main/docs/wiki-assets/mocha-chrome-tests.png" alt="a screenshot of terminal showing the tests run in headless-puppeteer environment" width="700"/>  
+  
 You can run tests in the terminal using headless chrome so that you do not have to open a browser.
 You can also see the status of the tests being run in the terminal.
 
@@ -173,6 +174,7 @@ So, the possible test cases can be:
 3. If dry/wet value is set and no argument is passed, it should return that value.
 4. If you can think of more, go ahead and add tests for them!
   
+Now, to test these functions,
 We can create a test suite in `p5.Effect.js` to test this method. So, after adding these tests, the test file may look like this:  
 ``` js
  describe('p5.Effect', function () {
@@ -191,6 +193,5 @@ We can create a test suite in `p5.Effect.js` to test this method. So, after addi
 ```
 
 
-Now, to test these functions
 
 
