@@ -73,7 +73,12 @@ to
 
 # Infrastructure
   
-  You can see the file structure of the testing folder below :
+  You can see the file structure of the testing folder below :  
+
+
+<img src="https://github.com/processing/p5.js-sound/raw/main/docs/wiki-assets/file-architecture.png" alt="file structure of p5.js-sound library's test folder" width="200"/>
+
+
   
 
 * Everything related to the testing is located in the `/test` folder.
@@ -97,7 +102,9 @@ to
 ## Environments
   We can run the tests in 3 environments.
 
- ### 1. In browser 
+ ### 1. In browser  
+<img src="https://github.com/processing/p5.js-sound/raw/main/docs/wiki-assets/browser-tests.png" alt="a screenshot of the tests run in browser environment" width="800"/>
+
 It is useful to run tests in the browser, especially when trying to debug test failures on different browsers.
  To run the tests in the browser:
 
@@ -109,7 +116,8 @@ The code for the testing in browser can be found in `test/index.html`
 
 You can learn more about running mocha in browser [here](https://mochajs.org/#running-mocha-in-the-browser)
 
-### 2. Headless testing using puppeteer
+### 2. Headless testing using puppeteer  
+ <img src="https://github.com/processing/p5.js-sound/raw/main/docs/wiki-assets/mocha-chrome-tests.png" alt="a screenshot of terminal showing the tests run in headless-puppeteer environment" width="700"/>
 You can run tests in the terminal using headless chrome so that you do not have to open a browser.
 You can also see the status of the tests being run in the terminal.
 
