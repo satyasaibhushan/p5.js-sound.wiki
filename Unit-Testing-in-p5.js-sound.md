@@ -14,10 +14,12 @@
 
 # Intro
 
-Unit tests are vital to a codebase as they ensure that individual components work as intended. They not only make the code more consistent but also ensures that any addition of new code won’t break the existing one.
+Unit test is a way of testing a unit - the smallest piece of code that can be logically isolated in a system. Unit tests are vital to a codebase as they ensure that individual components work as intended. They not only make the code more consistent but also ensures that any addition of new code won’t break the existing one.  
+  
+You can refer to [this](https://codeburst.io/javascript-unit-testing-using-mocha-and-chai-1d97d9f18e71) article for a good intro to unit testing.  
+  
 
-You can refer to [this](https://codeburst.io/javascript-unit-testing-using-mocha-and-chai-1d97d9f18e71) article for a good intro to unit testing.
-
+In this page, you will learn about the unit testing architecture of this library and also about how to run the tests. You will also learn how to contribute to the library's testing by adding new unit tests.   
 # Running the tests
 To run the tests, you need to clone the library into your local computer. You can follow [these](https://github.com/processing/p5.js-sound/wiki/Contribute#installation) instructions to setup.
 
@@ -38,20 +40,31 @@ You can learn about the different types of testing environments [here](#environm
    To run only a single test or suite, you can append `.only` to the function.
 
    For example,
-   to test only one suite, say `delay.js`, you can change the describe statement in `test/tests/p5.Delay.js` to
-   ```
+   to test only one suite, say `delay.js`, you can change the describe statement in `test/tests/p5.Delay.js` from
+   ``` js
+    describe('p5.Delay', function () {
+     // some test cases
+   })
+   
+   ```  
+to  
+   ``` js
    describe.only('p5.Delay', function () {
+   // some test cases
+   })
    ```
 
- Similarly to run only one test, you can change the `it` function like
- ```
+ Similarly to run only one test, you can change the `it` function of that test to 
+ ``` js
  it.only('', function () {
+
+ })
  ```
 
  You can read more about this [here](https://mochajs.org/#exclusive-tests)
 
 
- ## skipping a test/suite
+ ## Skipping a test/suite
  This feature is the inverse of `.only()`.  
 
  Some times, when you are unsure of a test case or a suite, you can skip that test/suite by using `skip`.By appending `.skip()`, you may tell Mocha to ignore test case(s)
@@ -133,8 +146,10 @@ If you are adding a new file for testing, another point to keep in mind is that 
  * You have to include the expected behaviour of the test behaviour in `it` function.
    * You have to write the behaviour so that the sentence makes sense when reading it together with 'it'.
    * For example, if you are testing if a function can start and stop an audio node, the `it` function should be
-    ```
+    ``` js
      it('can be started and stopped', function () {
+     
+     })
     ```
     * As you can see the sentence 'it can be started and stopped' makes sense 
  * If you are testing a Class, you can add another level of suite which tests all the methods of that class, which can be found in almost all the files
@@ -151,7 +166,7 @@ So, the possible test cases can be:
 4. If you can think of more, go ahead and add tests for them!
   
 We can create a test suite in `p5.Effect.js` to test this method. So, after adding these tests, the test file may look like this:  
-```
+``` js
  describe('p5.Effect', function () {
    describe('drywet', function () {
      it('should have an initial value of 1', function () {
